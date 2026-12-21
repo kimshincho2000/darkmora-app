@@ -75,12 +75,25 @@ export default function AppUpdateModal() {
           return;
         }
 
+        if (Platform.OS === 'ios' && !cfg.ios_update_url) {
+          if (isManual) {
+            Alert.alert(
+              'Eng so\'nggi versiya',
+              `Sizda DarkMora iOS ilovasining v${CURRENT_APP_VERSION} versiyasi o'rnatilgan.`
+            );
+          }
+          return;
+        }
+
         const latest = cfg.latest_version;
         if (latest && isNewerVersion(latest, CURRENT_APP_VERSION)) {
+          const targetUrl = Platform.OS === 'ios'
+            ? cfg.ios_update_url
+            : (cfg.update_url || 'https://darkmora.uz/uploads/DarkMora.apk?v=' + latest);
           setUpdateInfo({
             latestVersion: latest,
             currentVersion: CURRENT_APP_VERSION,
-            updateUrl: cfg.update_url || 'https://darkmora.uz/uploads/DarkMora.apk?v=' + latest,
+            updateUrl: targetUrl,
             forceUpdate: !!cfg.force_update,
             changelog: [
               'Ilova ichida to\'g\'ridan-to\'g\'ri yuklab olish va o\'rnatish',
